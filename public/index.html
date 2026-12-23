@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>We Chat - دردشة جماعية</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- شاشة تسجيل الدخول الإجبارية -->
+  <div id="login-overlay" class="login-overlay">
+    <form id="login-form" class="login-card">
+      <h2>أهلاً بك في We Chat</h2>
+      <p id="login-subtitle">سجل دخولك عشان تدخل الدردشة الجماعية</p>
+
+      <div id="step-phone" class="login-step">
+        <input type="text" id="login-name" placeholder="اكتب اسمك..." required />
+        <input type="tel" id="login-phone" placeholder="اكتب رقم تليفونك..." required />
+        <button type="submit">دخول</button>
+      </div>
+
+      <div id="step-otp" class="login-step" style="display: none;">
+        <div id="otp-status" class="otp-status">ثواني، في رمز هيتبعت على الرسائل...</div>
+        <input type="text" id="otp-input" maxlength="4" placeholder="اكتب الرمز المكون من 4 أرقام" inputmode="numeric" />
+        <button type="button" id="verify-otp-btn">تأكيد الرمز</button>
+        <button type="button" id="resend-otp-btn" class="secondary-btn">إعادة إرسال الرمز</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- واجهة التطبيق الرئيسية -->
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="header-info">
+        <h1>We Chat</h1>
+        <button type="button" id="online-count" class="online-btn" title="عرض المتصلين">0 متصل</button>
+      </div>
+      <button type="button" id="add-story-btn" class="story-btn">+ ستوري</button>
+    </header>
+
+    <section class="stories-bar" id="stories-bar"></section>
+
+    <main class="chat-area" id="chat-area"></main>
+
+    <form class="chat-input-bar" id="chat-form">
+      <label for="file-input" class="file-label" title="إرفاق صورة أو ملف">📎</label>
+      <input type="file" id="file-input" hidden />
+      <button type="button" id="record-btn" class="record-btn" title="تسجيل رسالة صوتية">🎤</button>
+      <input type="text" id="message-input" placeholder="اكتب رسالتك للجميع..." autocomplete="off" />
+      <button type="submit" class="send-btn">إرسال</button>
+    </form>
+  </div>
+
+  <!-- قائمة المتصلين الآن -->
+  <div id="online-modal" class="online-modal" style="display: none;">
+    <div class="online-card">
+      <div class="online-card-header">
+        <h3>المتصلون الآن</h3>
+        <button type="button" id="close-online-btn" class="close-online-btn">✕</button>
+      </div>
+      <ul id="online-users-list" class="online-users-list"></ul>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
